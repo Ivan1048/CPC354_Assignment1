@@ -86,3 +86,20 @@ test('D, O and zero have distinct geometry', () => {
   assert.notDeepEqual(meshes[0],meshes[1]);
   assert.notDeepEqual(meshes[1],meshes[2]);
 });
+
+test("B has a narrower upper bowl and differs from 8 at both depth limits", () => {
+  for (const depth of [0.1, 1.2]) {
+    const settings = { ...createState(), depth };
+    const b = buildGeometry({ ...settings, word: "B" }).vertices;
+    const eight = buildGeometry({ ...settings, word: "8" }).vertices;
+    assert.notDeepEqual(b, eight);
+
+    let upperRight = -Infinity;
+    let lowerRight = -Infinity;
+    for (let offset = 0; offset < b.length; offset += FLOATS_PER_VERTEX) {
+      if (b[offset + 1] > 0.15) upperRight = Math.max(upperRight, b[offset]);
+      if (b[offset + 1] < -0.15) lowerRight = Math.max(lowerRight, b[offset]);
+    }
+    assert.ok(lowerRight - upperRight > 0.05, "B's lower bowl is wider");
+  }
+});

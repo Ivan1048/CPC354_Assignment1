@@ -1,6 +1,13 @@
 // Standard orthogonal rectangular segments defined as [minX, minY, maxX, maxY]
 // Normalized to unit cell: width approx 1.0, height approx 1.5
 export const RECT_SEGMENTS = {
+  // B has a continuous spine and two chamfered bowls; the upper bowl is narrower.
+  BS: [0.02, 0.02, 0.17, 1.49],
+  BT: [0.09, 1.35, 0.65, 1.49],
+  BM: [0.09, 0.7, 0.7, 0.84],
+  BB: [0.09, 0.02, 0.7, 0.16],
+  BUR: [0.76, 0.94, 0.91, 1.2],
+  BLR: [0.83, 0.29, 0.98, 0.58],
   DT: [0.09, 1.35, 0.68, 1.49],
   DB: [0.09, 0.02, 0.68, 0.16],
   DR: [0.83, 0.27, 0.98, 1.24],
@@ -18,6 +25,10 @@ export const RECT_SEGMENTS = {
 
 // Diagonal segments defined as [startX, startY, endX, endY]
 export const DIAG_SEGMENTS = {
+  BU1: [0.62, 1.42, 0.835, 1.16],
+  BU2: [0.835, 0.98, 0.65, 0.77],
+  BL1: [0.67, 0.77, 0.905, 0.55],
+  BL2: [0.905, 0.32, 0.67, 0.09],
   DC1: [0.62, 1.42, 0.91, 1.18],
   DC2: [0.91, 0.33, 0.62, 0.09],
   D1: [0.87, 1.43, 0.13, 0.08], // Diagonal top-right to bottom-left
@@ -40,7 +51,7 @@ export const DIAG_SEGMENTS = {
 // Glyph mapping table: Maps characters A-Z and 0-9 to comma-delimited stroke names
 export const GLYPH_MAP = {
   A: "T,M,UL,UR,LL,LR",
-  B: "T,M,B,UL,LL,UR,LR",
+  B: "BS,BT,BM,BB,BUR,BLR,BU1,BU2,BL1,BL2",
   C: "T,B,UL,LL",
   D: "DT,DB,UL,LL,DR,DC1,DC2",
   E: "T,M,B,UL,LL",
